@@ -1,0 +1,3 @@
+force-app/**/lwc/**/*.html
+site/
+node_modules/

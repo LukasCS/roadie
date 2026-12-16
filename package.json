@@ -1,0 +1,29 @@
+{
+  "name": "roadie",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Tour manager for bands on Salesforce: Lightning web components and Apex.",
+  "license": "MIT",
+  "scripts": {
+    "test": "sfdx-lwc-jest --skipApiVersionCheck",
+    "test:standin": "node --test site-src/standin/standin.test.mjs",
+    "check:apex": "node tools/check_apex.mjs",
+    "build:site": "rollup -c site-src/rollup.config.mjs"
+  },
+  "devDependencies": {
+    "@lwc/rollup-plugin": "9.3.11",
+    "@rollup/plugin-node-resolve": "16.1.0",
+    "@rollup/plugin-replace": "6.1.0",
+    "@salesforce/cli": "2.161.16",
+    "@salesforce/sfdx-lwc-jest": "8.0.2",
+    "lwc": "9.3.11",
+    "prettier": "3.10.3",
+    "prettier-plugin-apex": "3.0.0",
+    "rollup": "4.71.1"
+  },
+  "overrides": {
+    "@lwc/compiler": "9.3.11",
+    "@lwc/engine-dom": "9.3.11",
+    "@lwc/synthetic-shadow": "9.3.11"
+  }
+}
