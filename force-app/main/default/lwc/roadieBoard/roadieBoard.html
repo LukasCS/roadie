@@ -1,0 +1,31 @@
+<template>
+    <div class="board">
+        <header class="top">
+            <h1>Roadie</h1>
+            <p class="sub">Tours, shows and money for your band</p>
+        </header>
+        <template lwc:if={error}>
+            <p class="error" role="alert">{error}</p>
+        </template>
+        <template lwc:if={showEmpty}>
+            <p class="empty">No tours yet. Create a Tour record to start.</p>
+        </template>
+        <template lwc:if={hasTours}>
+            <div class="layout">
+                <nav class="tours" aria-label="Tours">
+                    <template for:each={cards} for:item="tour">
+                        <button key={tour.Id} class={tour.cardClass} data-id={tour.Id} onclick={handleSelect}>
+                            <span class="name">{tour.Name}</span>
+                            <span class="band">{tour.Band__c}</span>
+                            <span class="dates">{tour.dates}</span>
+                            <span class={tour.statusClass}>{tour.Status__c}</span>
+                        </button>
+                    </template>
+                </nav>
+                <section class="detail">
+                    <c-roadie-tour-detail tour-id={selectedId}></c-roadie-tour-detail>
+                </section>
+            </div>
+        </template>
+    </div>
+</template>

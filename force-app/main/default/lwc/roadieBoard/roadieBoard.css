@@ -1,0 +1,92 @@
+.board {
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        sans-serif;
+    color: #1c2430;
+}
+.top {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+h1 {
+    font-size: 1.6rem;
+    margin: 0;
+    color: #7a1f2b;
+    letter-spacing: 0.02em;
+}
+.sub {
+    margin: 0;
+    color: #5b6573;
+}
+.layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 16px;
+    align-items: start;
+}
+.tours {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.card {
+    display: grid;
+    gap: 2px;
+    text-align: left;
+    padding: 10px 12px;
+    border: 1px solid #d9dee5;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+}
+.card:hover {
+    border-color: #7a1f2b;
+}
+.card.selected {
+    border-color: #7a1f2b;
+    box-shadow: inset 4px 0 0 #7a1f2b;
+    background: #fbf6f6;
+}
+.name {
+    font-weight: 600;
+}
+.band,
+.dates {
+    font-size: 0.85rem;
+    color: #5b6573;
+}
+.status {
+    justify-self: start;
+    margin-top: 4px;
+    font-size: 0.75rem;
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: #eef1f5;
+}
+.status-confirmed {
+    background: #e3f1e6;
+    color: #1f6b33;
+}
+.status-on-tour {
+    background: #fff1d6;
+    color: #8a5a00;
+}
+.status-finished {
+    background: #e8e8ee;
+    color: #4a4a5a;
+}
+.error {
+    color: #a4161a;
+    background: #fdecec;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+.empty {
+    color: #5b6573;
+}

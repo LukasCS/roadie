@@ -1,0 +1,143 @@
+:host {
+    display: block;
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        sans-serif;
+    color: #1c2430;
+}
+.head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+.who {
+    color: #5b6573;
+}
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px 0 6px;
+}
+.tile {
+    display: grid;
+    gap: 2px;
+    padding: 8px 10px;
+    border: 1px solid #d9dee5;
+    border-radius: 8px;
+    background: #fff;
+}
+.tile.good .value {
+    color: #1f6b33;
+}
+.tile.bad .value {
+    color: #a4161a;
+}
+.label {
+    font-size: 0.75rem;
+    color: #5b6573;
+}
+.value {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+.note {
+    font-size: 0.72rem;
+    color: #5b6573;
+    min-height: 1em;
+}
+.budget {
+    margin: 4px 0;
+    font-size: 0.9rem;
+    color: #3a4452;
+}
+.budget.bad {
+    color: #a4161a;
+}
+.warning {
+    background: #fff4d6;
+    color: #7a5200;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin: 6px 0;
+    font-size: 0.9rem;
+}
+.error {
+    color: #a4161a;
+    background: #fdecec;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    background: #fff;
+}
+th {
+    text-align: left;
+    font-weight: 600;
+    color: #5b6573;
+    border-bottom: 2px solid #d9dee5;
+    padding: 6px;
+}
+td {
+    border-bottom: 1px solid #eef1f5;
+    padding: 6px;
+    vertical-align: middle;
+}
+.num {
+    text-align: right;
+    white-space: nowrap;
+}
+.venue {
+    display: block;
+    font-weight: 600;
+}
+.place {
+    display: block;
+    font-size: 0.75rem;
+    color: #5b6573;
+}
+.sold {
+    display: block;
+    white-space: nowrap;
+}
+.bar {
+    display: block;
+    height: 5px;
+    background: #eef1f5;
+    border-radius: 3px;
+    margin-top: 3px;
+    width: 90px;
+}
+.bar span {
+    display: block;
+    height: 5px;
+    background: #7a1f2b;
+    border-radius: 3px;
+}
+.deal {
+    white-space: nowrap;
+    color: #3a4452;
+}
+tr.cancelled td {
+    color: #9aa3ad;
+    text-decoration: line-through;
+}
+tr.cancelled td:last-child {
+    text-decoration: none;
+}
+select {
+    font: inherit;
+    padding: 2px 4px;
+}

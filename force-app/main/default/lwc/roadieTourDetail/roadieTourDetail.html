@@ -1,0 +1,54 @@
+<template>
+    <template lwc:if={error}>
+        <p class="error" role="alert">{error}</p>
+    </template>
+    <template lwc:if={ready}>
+        <div class="head">
+            <h2>{summary.name}</h2>
+            <span class="who">{summary.band} · {summary.tourDays} days</span>
+        </div>
+        <div class="tiles">
+            <template for:each={tiles} for:item="tile">
+                <div key={tile.key} class={tile.tone} data-tile={tile.key}>
+                    <span class="label">{tile.label}</span>
+                    <span class="value">{tile.value}</span>
+                    <span class="note">{tile.note}</span>
+                </div>
+            </template>
+        </div>
+        <p class={budgetClass} data-id="budget">{budgetText}</p>
+        <template lwc:if={conflicts}>
+            <p class="warning" role="alert" data-id="conflicts">Booked twice: {conflicts}</p>
+        </template>
+        <template lwc:if={rowError}>
+            <p class="error" role="alert" data-id="row-error">{rowError}</p>
+        </template>
+        <template lwc:if={hasShows}>
+            <table>
+                <thead>
+                    <tr><th>Date</th><th>Venue</th><th>Tickets</th><th>Deal</th><th class="num">Gross</th><th class="num">Payout</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <template for:each={rows} for:item="row">
+                        <tr key={row.id} class={row.rowClass} data-show={row.id}>
+                            <td>{row.date}</td>
+                            <td><span class="venue">{row.venue}</span><span class="place">{row.place}</span></td>
+                            <td><span class="sold">{row.sold}</span><span class="bar"><span style={row.barStyle}></span></span></td>
+                            <td class="deal">{row.deal}</td>
+                            <td class="num">{row.grossText}</td>
+                            <td class="num">{row.payoutText}</td>
+                            <td>
+                                <select data-id={row.id} onchange={handleStatus} aria-label="Show status">
+                                    <template for:each={row.options} for:item="o">
+                                        <option key={o.value} value={o.value} selected={o.selected}>{o.label}</option>
+                                    </template>
+                                </select>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </template>
+        <c-roadie-show-form tour-id={tourId} oncreated={handleCreated}></c-roadie-show-form>
+    </template>
+</template>

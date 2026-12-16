@@ -1,0 +1,26 @@
+<template>
+    <form class="form" onsubmit={handleSubmit}>
+        <h3>Add a show</h3>
+        <div class="fields">
+            <label>Venue
+                <select data-field="venue" required>
+                    <option value="">Choose a venue</option>
+                    <template for:each={venues} for:item="v">
+                        <option key={v.id} value={v.id}>{v.label}</option>
+                    </template>
+                </select>
+            </label>
+            <label>Date <input type="date" data-field="date" required /></label>
+            <label>Guarantee (USD) <input type="number" min="0" step="1" data-field="guarantee" value="5000" /></label>
+            <label>Ticket price (USD) <input type="number" min="0" step="0.01" data-field="price" value="25" /></label>
+            <label>Door split % <input type="number" min="0" max="100" step="0.5" data-field="split" value="85" /></label>
+            <button type="submit" disabled={saving}>Add show</button>
+        </div>
+        <template lwc:if={error}>
+            <p class="error" role="alert" data-id="form-error">{error}</p>
+        </template>
+        <template lwc:if={message}>
+            <p class="ok" data-id="form-ok">{message}</p>
+        </template>
+    </form>
+</template>
