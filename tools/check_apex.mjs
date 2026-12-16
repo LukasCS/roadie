@@ -3,13 +3,14 @@
 // This proves the files are valid Apex syntax. It does not compile them against an org or run the tests.
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import * as prettier from "prettier";
 import * as apexPlugin from "prettier-plugin-apex";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const dirs = ["force-app/main/default/classes", "force-app/main/default/triggers"];
 const files = dirs.flatMap((d) =>
-  readdirSync(join(root, d)).filter((f) => /\.(cls|trigger)$/.test(f)).map((f) => join(d, f)));
+  readdirSync(join(root, d)).filter((f) => /\.(cls|trigger)$/.test(f)).map((f) => `${d}/${f}`));
 let failed = 0;
 const sources = {};
 for (const f of files.sort()) {

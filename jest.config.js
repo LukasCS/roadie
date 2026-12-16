@@ -3,5 +3,5 @@ const { jestConfig } = require("@salesforce/sfdx-lwc-jest/config");
 module.exports = {
     ...jestConfig,
     modulePathIgnorePatterns: ["<rootDir>/.localdevserver"],
-    testPathIgnorePatterns: ["/node_modules/", "<rootDir>/site-src/"]
+    testPathIgnorePatterns: ["/node_modules/", "<rootDir>/site-src/", "<rootDir>/.venv/"]
 };

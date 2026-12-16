@@ -18,6 +18,36 @@ import sys
 import tempfile
 import threading
 
+# Windows: npm and npx are .cmd files that subprocess finds only by full path, and program
+# output is UTF-8 while Python reads it as the Windows code page by default.
+if sys.platform == "win32":
+    import shutil as _shutil
+    _subprocess_run = subprocess.run
+    _subprocess_popen = subprocess.Popen
+
+    def _win_args(cmd, kw):
+        if isinstance(cmd, (list, tuple)) and cmd and not kw.get("shell"):
+            found = _shutil.which(str(cmd[0]))
+            if found:
+                cmd = [found, *cmd[1:]]
+        if kw.get("text") or kw.get("universal_newlines"):
+            kw.setdefault("encoding", "utf-8")
+            kw.setdefault("errors", "replace")
+        return cmd, kw
+
+    def _run(cmd, *args, **kw):
+        cmd, kw = _win_args(cmd, kw)
+        return _subprocess_run(cmd, *args, **kw)
+
+    class _Popen(_subprocess_popen):
+        def __init__(self, cmd, *args, **kw):
+            cmd, kw = _win_args(cmd, kw)
+            super().__init__(cmd, *args, **kw)
+
+    subprocess.run = _run
+    subprocess.Popen = _Popen
+
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NPX = shutil.which("npx") or "npx"
 results = []
@@ -64,7 +94,7 @@ def offline_checks():
     check("no console warnings during the Jest run", "console.warn" not in out and "console.error" not in out)
 
     code, out = run(["node", "--test", "site-src/standin/standin.test.mjs"])
-    m = re.search(r"# pass (\d+)\s+# fail (\d+)", out)
+    m = re.search(r"(?:#|\u2139) pass (\d+)\s+(?:#|\u2139) fail (\d+)", out)
     check("JavaScript stand-in matches the shared Apex test cases", code == 0 and m and m.group(2) == "0",
           f"{m.group(1)} passed" if m else out[-300:])
 

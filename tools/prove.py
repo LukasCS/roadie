@@ -13,6 +13,36 @@ import subprocess
 import sys
 import tempfile
 
+# Windows: npm and npx are .cmd files that subprocess finds only by full path, and program
+# output is UTF-8 while Python reads it as the Windows code page by default.
+if sys.platform == "win32":
+    import shutil as _shutil
+    _subprocess_run = subprocess.run
+    _subprocess_popen = subprocess.Popen
+
+    def _win_args(cmd, kw):
+        if isinstance(cmd, (list, tuple)) and cmd and not kw.get("shell"):
+            found = _shutil.which(str(cmd[0]))
+            if found:
+                cmd = [found, *cmd[1:]]
+        if kw.get("text") or kw.get("universal_newlines"):
+            kw.setdefault("encoding", "utf-8")
+            kw.setdefault("errors", "replace")
+        return cmd, kw
+
+    def _run(cmd, *args, **kw):
+        cmd, kw = _win_args(cmd, kw)
+        return _subprocess_run(cmd, *args, **kw)
+
+    class _Popen(_subprocess_popen):
+        def __init__(self, cmd, *args, **kw):
+            cmd, kw = _win_args(cmd, kw)
+            super().__init__(cmd, *args, **kw)
+
+    subprocess.run = _run
+    subprocess.Popen = _Popen
+
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NPX = shutil.which("npx") or "npx"
 ENV = {**os.environ, "SF_DISABLE_TELEMETRY": "true", "SF_AUTOUPDATE_DISABLE": "true", "CI": "true"}
@@ -51,7 +81,7 @@ def measure():
     m["jest_passed"], m["jest_total"] = r.group(1), r.group(2)
 
     _, out = run(["node", "--test", "site-src/standin/standin.test.mjs"])
-    m["standin_passed"] = re.search(r"# pass (\d+)", out).group(1)
+    m["standin_passed"] = re.search(r"(?:#|\u2139) pass (\d+)", out).group(1)
 
     _, out = run(["node", "--input-type=module", "-e", SUMMARY_JS])
     s = json.loads(out.strip().splitlines()[-1])
