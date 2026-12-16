@@ -1,0 +1,45 @@
+{
+  "about": "Test cases shared by the Apex tests and the JavaScript copy used on the static page. Expected values were worked out by hand. Invented data.",
+  "settlement": [
+    { "label": "all empty", "ticketPrice": null, "ticketsSold": null, "guarantee": null, "doorSplit": null, "gross": 0, "artistPayout": 0 },
+    { "label": "guarantee wins", "ticketPrice": 10, "ticketsSold": 100, "guarantee": 500, "doorSplit": 0, "gross": 1000, "artistPayout": 500 },
+    { "label": "door split wins, rounded to cents", "ticketPrice": 19.99, "ticketsSold": 3, "guarantee": 0, "doorSplit": 85, "gross": 59.97, "artistPayout": 50.97 },
+    { "label": "tie", "ticketPrice": 12.5, "ticketsSold": 200, "guarantee": 2125, "doorSplit": 85, "gross": 2500, "artistPayout": 2125 },
+    { "label": "half a cent rounds up", "ticketPrice": 0.05, "ticketsSold": 1, "guarantee": 0, "doorSplit": 50, "gross": 0.05, "artistPayout": 0.03 }
+  ],
+  "tour": {
+    "name": "Salt and Static Tour",
+    "band": "The Paper Lanterns",
+    "status": "Confirmed",
+    "startDate": "2027-03-01",
+    "endDate": "2027-03-10",
+    "budget": 20000,
+    "shows": [
+      { "showDate": "2027-03-01", "status": "Confirmed", "capacity": 800,  "ticketPrice": 25,    "ticketsSold": 640,  "guarantee": 12000, "doorSplit": 85 },
+      { "showDate": "2027-03-02", "status": "Played",    "capacity": 1200, "ticketPrice": 30,    "ticketsSold": 1100, "guarantee": 15000, "doorSplit": 80 },
+      { "showDate": "2027-03-03", "status": "Confirmed", "capacity": 500,  "ticketPrice": 20,    "ticketsSold": 150,  "guarantee": 5000,  "doorSplit": 85 },
+      { "showDate": "2027-03-05", "status": "Hold",      "capacity": 2000, "ticketPrice": 35,    "ticketsSold": 0,    "guarantee": 8000,  "doorSplit": 80 },
+      { "showDate": "2027-03-05", "status": "Confirmed", "capacity": 600,  "ticketPrice": 22.5,  "ticketsSold": 333,  "guarantee": 4000,  "doorSplit": 82.5 },
+      { "showDate": "2027-03-07", "status": "Cancelled", "capacity": 900,  "ticketPrice": 28,    "ticketsSold": 700,  "guarantee": 9000,  "doorSplit": 85 },
+      { "showDate": "2027-03-09", "status": "Confirmed", "capacity": 1000, "ticketPrice": 18.75, "ticketsSold": 999,  "guarantee": 9000,  "doorSplit": 90 }
+    ],
+    "expenses": [4200, 3150.5, 6000, 1800],
+    "expected": {
+      "tourDays": 10,
+      "showCount": 6,
+      "cancelledCount": 1,
+      "daysOff": 5,
+      "longestRun": 3,
+      "ticketsSold": 3222,
+      "capacity": 6100,
+      "sellThroughPercent": 52.8,
+      "gross": 78223.75,
+      "artistPayout": 76039.44,
+      "expenses": 15150.5,
+      "net": 60888.94,
+      "budget": 20000,
+      "budgetLeft": 4849.5,
+      "doubleBooked": ["2027-03-05"]
+    }
+  }
+}
