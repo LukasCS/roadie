@@ -1,0 +1,21 @@
+  {
+    slug: 'roadie',
+    row: 74,
+    skill: 'Salesforce (Lightning and Apex)',
+    name: 'Roadie',
+    tagline: 'A tour manager for bands on Salesforce: tours, shows, deals and money in one board.',
+    summary: [
+      'Roadie is a Salesforce DX project for the free Developer Edition. Tours, venues, shows and expenses are custom objects; Apex settles each show (the larger of the guarantee and the door split of ticket revenue) and a trigger refuses double bookings, dates outside the tour and oversold venues. A Lightning tour board shows revenue, payout, expenses, net and sell-through per tour.',
+      'The demo page runs the real Lightning web components, compiled with open-source LWC, against a JavaScript copy of the Apex logic over invented data. It is not a recording of an org: the Apex tests and the deploy to a Developer Edition org have not been run yet.',
+    ],
+    kinds: ['web'],
+    stack: ['Salesforce', 'Apex', 'Lightning Web Components', 'Salesforce CLI', 'Jest', 'Playwright'],
+    live: { url: 'https://lukascs.github.io/roadie/', label: 'Open the tour board', embed: true },
+    checks: ['see_it_run.py: Apex parse of 12 files, sf CLI metadata conversion (50 files), 14 Jest tests, 5 stand-in tests, a byte-identical rebuild of the page, and the page in Chromium; 21 of 21 checks.', 'prove.py: the 13 numbers in the README equal a fresh run.', 'Not run yet: the 21 Apex test methods and coverage, which need an org.'],
+    shots: [
+      { file: 'roadie-1-tour-board', alt: 'The tour board: three tours on the left, Salt and Static Tour with its money tiles and six shows on the right.' },
+      { file: 'roadie-2-double-booking-refused', alt: 'Adding a second show on 2 March is refused with the message: This tour already has a show on that date.' },
+      { file: 'roadie-3-show-added', alt: 'A show added on 7 March; the payout and net tiles have moved.' },
+      { file: 'roadie-4-over-budget', alt: 'Winter Coast Run, shown over budget by $600.' },
+    ],
+  },
