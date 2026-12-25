@@ -90,3 +90,8 @@ h1 {
 .empty {
     color: #5b6573;
 }
+@media (max-width: 640px) {
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
